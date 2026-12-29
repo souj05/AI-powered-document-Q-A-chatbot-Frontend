@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask your document</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1f4;--page:#fff;--ink:#172338;--soft:#5b6779;--line:#d5dbe3;--mark:#ffe45c;--err:#a3262a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#131a26;--page:#1b2433;--ink:#e8ecf3;--soft:#9aa6b8;--line:#303c50;--mark:#6b5b00;--err:#ff9a9d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Public Sans',system-ui,sans-serif;height:100dvh;display:grid;grid-template-rows:auto 1fr}
+header{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding:.8rem 1.2rem;border-bottom:1px solid var(--line)}
+h1{font:600 1.3rem 'Source Serif 4',Georgia,serif;margin:0 auto 0 0}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);min-height:0}
+section{display:flex;flex-direction:column;min-height:0}
+#log,aside{overflow:auto;padding:1.2rem}
+#log{flex:1}
+aside{background:var(--page);border-left:1px solid var(--line)}
+.q{font-weight:600;margin:1.2rem 0 .4rem}
+.a{font:1.08rem/1.65 'Source Serif 4',Georgia,serif;white-space:pre-wrap;max-width:68ch}
+.err{color:var(--err)}
+button,input{font:inherit;color:inherit;background:var(--page);border:1px solid var(--line);border-radius:6px;padding:.55rem .8rem}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+.cite{background:var(--mark);border:0;border-radius:3px;padding:0 .3em;margin:0 .1em;font:600 .8em 'Public Sans',sans-serif}
+form{display:flex;gap:.5rem;padding:1rem 1.2rem}
+#question{flex:1;min-width:0}
+article{font-family:'Source Serif 4',Georgia,serif;border-bottom:1px solid var(--line);padding:.8rem .4rem}
+article h2{font:600 .85rem 'Public Sans',sans-serif;color:var(--soft);margin:0 0 .3rem}
+article.on p{background:var(--mark)}
+@media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:3fr 2fr}aside{border-left:0;border-top:1px solid var(--line)}}
+</style></head><body>
+<header>
+  <h1>Ask your document</h1>
+  <span id="status" role="status">No document loaded</span>
+  <input id="file" type="file" accept=".pdf" hidden>
+  <button id="pick">Upload PDF</button>
+</header>
+<main>
+  <section>
+    <div id="log" aria-live="polite"><p id="empty">Upload a PDF then ask a question about it. Each answer shows the passages it was given.</p></div>
+    <form id="ask">
+      <input id="question" placeholder="Ask a question about the document" aria-label="Question" autocomplete="off" disabled>
+      <button id="send" disabled>Ask</button>
+    </form>
+  </section>
+  <aside id="sources" aria-label="Source passages">Source passages for the latest answer appear here.</aside>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
