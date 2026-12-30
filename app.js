@@ -15,7 +15,7 @@ function ready(name) {
   setReady(true);
   $('question').focus();
 }
-if (localStorage.getItem('doc')) ready(localStorage.getItem('doc'));
+
 
 $('pick').onclick = () => $('file').click();
 $('file').onchange = async () => {
